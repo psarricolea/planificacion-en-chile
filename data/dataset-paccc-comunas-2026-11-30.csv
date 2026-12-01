@@ -15,7 +15,7 @@
 02302;"María Elena";Tocopilla;Antofagasta;"En proceso";;
 02102;Mejillones;Antofagasta;Antofagasta;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/310;
 02202;Ollagüe;"El Loa";Antofagasta;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/311;
-02203;"San Pedro de Atacama";"El Loa";Antofagasta;"En proceso";;
+02203;"San Pedro de Atacama";"El Loa";Antofagasta;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/610;https://cambioclimatico.mma.gob.cl/recursos/view/611
 02103;"Sierra Gorda";Antofagasta;Antofagasta;"En proceso";;
 02104;Taltal;Antofagasta;Antofagasta;"En proceso";;
 02301;Tocopilla;Tocopilla;Antofagasta;"En proceso";;
@@ -146,23 +146,23 @@
 06304;Lolol;Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/479;https://cambioclimatico.mma.gob.cl/recursos/view/480
 06108;Machalí;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/481;
 06109;Malloa;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/534;https://cambioclimatico.mma.gob.cl/recursos/view/535
-06204;Marchihue;"Cardenal Caro";O'Higgins;"En proceso";;
+06204;Marchihue;"Cardenal Caro";O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/607;
 06110;Mostazal;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/482;https://cambioclimatico.mma.gob.cl/recursos/view/483
 06305;Nancagua;Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/484;https://cambioclimatico.mma.gob.cl/recursos/view/485
 06205;Navidad;"Cardenal Caro";O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/182;
 06111;Olivar;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/486;https://cambioclimatico.mma.gob.cl/recursos/view/487
 06306;Palmilla;Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/488;https://cambioclimatico.mma.gob.cl/recursos/view/489
-06206;Paredones;"Cardenal Caro";O'Higgins;"En proceso";;
+06206;Paredones;"Cardenal Caro";O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/603;https://cambioclimatico.mma.gob.cl/recursos/view/604
 06307;Peralillo;Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/490;https://cambioclimatico.mma.gob.cl/recursos/view/491
 06112;Peumo;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/492;https://cambioclimatico.mma.gob.cl/recursos/view/493
 06113;Pichidegua;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/494;https://cambioclimatico.mma.gob.cl/recursos/view/495
 06201;Pichilemu;"Cardenal Caro";O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/183;
-06308;Placilla;Colchagua;O'Higgins;"En proceso";;
+06308;Placilla;Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/605;https://cambioclimatico.mma.gob.cl/recursos/view/606
 06309;Pumanque;Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/537;https://cambioclimatico.mma.gob.cl/recursos/view/538
 06114;"Quinta de Tilcoco";Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/496;https://cambioclimatico.mma.gob.cl/recursos/view/497
 06101;Rancagua;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/184;
-06115;Rengo;Cachapoal;O'Higgins;"En proceso";;
-06116;Requínoa;Cachapoal;O'Higgins;"En proceso";;
+06115;Rengo;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/609;
+06116;Requínoa;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/608;
 06301;"San Fernando";Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/498;https://cambioclimatico.mma.gob.cl/recursos/view/499
 06117;"San Vicente";Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/500;https://cambioclimatico.mma.gob.cl/recursos/view/501
 06310;"Santa Cruz";Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/502;https://cambioclimatico.mma.gob.cl/recursos/view/503
@@ -189,7 +189,7 @@
 07108;"Río Claro";Talca;Maule;"Sin información";;
 07307;"Sagrada Familia";Curicó;Maule;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/555;https://cambioclimatico.mma.gob.cl/recursos/view/556
 07109;"San Clemente";Talca;Maule;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/522;https://cambioclimatico.mma.gob.cl/recursos/view/549
-07406;"San Javier";Linares;Maule;"Sin información";;
+07406;"San Javier";Linares;Maule;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/612;https://cambioclimatico.mma.gob.cl/recursos/view/613
 07110;"San Rafael";Talca;Maule;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/569;https://cambioclimatico.mma.gob.cl/recursos/view/570
 07101;Talca;Talca;Maule;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/519;https://cambioclimatico.mma.gob.cl/recursos/view/550
 07308;Teno;Curicó;Maule;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/557;https://cambioclimatico.mma.gob.cl/recursos/view/558
