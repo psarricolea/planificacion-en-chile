@@ -1,7 +1,7 @@
 ﻿cut_com;comuna;provincia;region;estado;plan_url;decreto_url
 15101;Arica;Arica;"Arica y Parinacota";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/305;https://cambioclimatico.mma.gob.cl/recursos/view/143
 15102;Camarones;Arica;"Arica y Parinacota";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/306;
-15202;"General Lagos";Parinacota;"Arica y Parinacota";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/144;
+15202;"General Lagos";Parinacota;"Arica y Parinacota";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/144;https://cambioclimatico.mma.gob.cl/recursos/view/653
 15201;Putre;Parinacota;"Arica y Parinacota";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/307;
 01107;"Alto Hospicio";Iquique;Tarapacá;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/511;
 01402;Camiña;"El Tamarugal";Tarapacá;"En proceso";;
@@ -19,13 +19,13 @@
 02103;"Sierra Gorda";Antofagasta;Antofagasta;"En proceso";;
 02104;Taltal;Antofagasta;Antofagasta;"En proceso";;
 02301;Tocopilla;Tocopilla;Antofagasta;"En proceso";;
-03302;"Alto del Carmen";Huasco;Atacama;"En proceso";;
-03102;Caldera;Copiapó;Atacama;"En proceso";;
-03201;Chañaral;Chañaral;Atacama;"En proceso";;
-03101;Copiapó;Copiapó;Atacama;"En proceso";;
+03302;"Alto del Carmen";Huasco;Atacama;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/650;https://cambioclimatico.mma.gob.cl/recursos/view/651
+03102;Caldera;Copiapó;Atacama;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/667;https://cambioclimatico.mma.gob.cl/recursos/view/668
+03201;Chañaral;Chañaral;Atacama;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/646;https://cambioclimatico.mma.gob.cl/recursos/view/647
+03101;Copiapó;Copiapó;Atacama;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/652;https://cambioclimatico.mma.gob.cl/recursos/view/669
 03202;"Diego de Almagro";Chañaral;Atacama;"En proceso";;
 03303;Freirina;Huasco;Atacama;"En proceso";;
-03304;Huasco;Huasco;Atacama;"En proceso";;
+03304;Huasco;Huasco;Atacama;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/670;https://cambioclimatico.mma.gob.cl/recursos/view/671
 03103;"Tierra Amarilla";Copiapó;Atacama;"En proceso";;
 03301;Vallenar;Huasco;Atacama;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/312;https://cambioclimatico.mma.gob.cl/recursos/view/151
 04103;Andacollo;Elqui;Coquimbo;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/462;
@@ -48,7 +48,7 @@
 05502;Calera;Quillota;Valparaíso;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/419;
 05302;"Calle Larga";"Los Andes";Valparaíso;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/246;https://cambioclimatico.mma.gob.cl/recursos/view/155
 05603;Cartagena;"San Antonio";Valparaíso;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/324;https://cambioclimatico.mma.gob.cl/recursos/view/160
-05102;Casablanca;Valparaíso;Valparaíso;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/318;
+05102;Casablanca;Valparaíso;Valparaíso;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/318;https://cambioclimatico.mma.gob.cl/recursos/view/656
 05702;Catemu;"San Felipe de Aconcagua";Valparaíso;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/434;
 05103;Concón;Valparaíso;Valparaíso;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/314;
 05604;"El Quisco";"San Antonio";Valparaíso;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/325;
@@ -108,7 +108,7 @@
 13118;Macul;Santiago;Metropolitana;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/338;
 13119;Maipú;Santiago;Metropolitana;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/341;
 13504;"María Pinto";Melipilla;Metropolitana;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/348;
-13501;Melipilla;Melipilla;Metropolitana;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/167;
+13501;Melipilla;Melipilla;Metropolitana;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/167;https://cambioclimatico.mma.gob.cl/recursos/view/658
 13604;"Padre Hurtado";Talagante;Metropolitana;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/342;
 13404;Paine;Maipo;Metropolitana;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/170;
 13121;"Pedro Aguirre Cerda";Santiago;Metropolitana;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/173;
@@ -160,7 +160,7 @@
 06308;Placilla;Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/605;https://cambioclimatico.mma.gob.cl/recursos/view/606
 06309;Pumanque;Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/537;https://cambioclimatico.mma.gob.cl/recursos/view/538
 06114;"Quinta de Tilcoco";Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/496;https://cambioclimatico.mma.gob.cl/recursos/view/497
-06101;Rancagua;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/184;
+06101;Rancagua;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/184;https://cambioclimatico.mma.gob.cl/recursos/view/657
 06115;Rengo;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/609;
 06116;Requínoa;Cachapoal;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/608;
 06301;"San Fernando";Colchagua;O'Higgins;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/498;https://cambioclimatico.mma.gob.cl/recursos/view/499
@@ -223,7 +223,7 @@
 08303;Cabrero;"Bio Bío";Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/584;https://cambioclimatico.mma.gob.cl/recursos/view/585
 08203;Cañete;Arauco;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/588;
 08103;Chiguayante;Concepción;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/192;
-08101;Concepción;Concepción;Biobío;"En proceso";;
+08101;Concepción;Concepción;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/663;
 08204;Contulmo;Arauco;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/595;https://cambioclimatico.mma.gob.cl/recursos/view/596
 08102;Coronel;Concepción;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/355;
 08205;Curanilahue;Arauco;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/194;
@@ -235,9 +235,9 @@
 08206;"Los Álamos";Arauco;Biobío;"En proceso";;
 08301;"Los Ángeles";"Bio Bío";Biobío;"En proceso";;
 08106;Lota;Concepción;Biobío;"Sin información";;
-08305;Mulchén;"Bio Bío";Biobío;"En proceso";;
+08305;Mulchén;"Bio Bío";Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/672;
 08306;Nacimiento;"Bio Bío";Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/360;
-08307;Negrete;"Bio Bío";Biobío;"En proceso";;
+08307;Negrete;"Bio Bío";Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/659;https://cambioclimatico.mma.gob.cl/recursos/view/660
 08107;Penco;Concepción;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/359;
 08308;Quilaco;"Bio Bío";Biobío;"Sin información";;
 08309;Quilleco;"Bio Bío";Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/195;
@@ -247,9 +247,9 @@
 08109;"Santa Juana";Concepción;Biobío;"En proceso";;
 08110;Talcahuano;Concepción;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/357;
 08207;Tirúa;Arauco;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/358;
-08111;Tomé;Concepción;Biobío;"En proceso";;
+08111;Tomé;Concepción;Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/664;https://cambioclimatico.mma.gob.cl/recursos/view/665
 08312;Tucapel;"Bio Bío";Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/361;
-08313;Yumbel;"Bio Bío";Biobío;"En proceso";;
+08313;Yumbel;"Bio Bío";Biobío;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/666;
 09201;Angol;Malleco;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/581;https://cambioclimatico.mma.gob.cl/recursos/view/582
 09102;Carahue;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/576;https://cambioclimatico.mma.gob.cl/recursos/view/579
 09121;Cholchol;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/399;https://cambioclimatico.mma.gob.cl/recursos/view/190
@@ -263,12 +263,12 @@
 09107;Gorbea;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/191;
 09108;Lautaro;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/193;
 09109;Loncoche;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/397;https://cambioclimatico.mma.gob.cl/recursos/view/196
-09205;Lonquimay;Malleco;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/198;
+09205;Lonquimay;Malleco;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/198;https://cambioclimatico.mma.gob.cl/recursos/view/654
 09206;"Los Sauces";Malleco;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/370;
 09207;Lumaco;Malleco;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/371;
 09110;Melipeuco;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/366;
 09111;"Nueva Imperial";Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/200;
-09112;"Padre Las Casas";Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/396;
+09112;"Padre Las Casas";Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/396;https://cambioclimatico.mma.gob.cl/recursos/view/655
 09113;Perquenco;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/214;
 09114;Pitrufquén;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/218;
 09115;Pucón;Cautín;"La Araucanía";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/367;https://cambioclimatico.mma.gob.cl/recursos/view/220
@@ -294,44 +294,44 @@
 14108;Panguipulli;Valdivia;"Los Ríos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/529;
 14204;"Río Bueno";Ranco;"Los Ríos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/223;
 14101;Valdivia;Valdivia;"Los Ríos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/224;
-10202;Ancud;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/229;
+10202;Ancud;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/229;https://cambioclimatico.mma.gob.cl/recursos/view/623
 10102;Calbuco;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/373;https://cambioclimatico.mma.gob.cl/recursos/view/233
-10201;Castro;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/379;
-10401;Chaitén;Palena;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/404;
-10203;Chonchi;Chiloé;"Los Lagos";"En proceso";;
-10103;Cochamó;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/375;
-10204;"Curaco de Vélez";Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/380;
-10205;Dalcahue;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/405;
-10104;Fresia;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/376;
-10105;Frutillar;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/234;
-10402;Futaleufú;Palena;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/254;
-10403;Hualaihué;Palena;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/406;
-10107;Llanquihue;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/377;
-10106;"Los Muermos";Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/407;
-10108;Maullín;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/378;
-10301;Osorno;Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/384;
-10404;Palena;Palena;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/372;
-10101;"Puerto Montt";Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/408;
-10302;"Puerto Octay";Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/409;
+10201;Castro;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/379;https://cambioclimatico.mma.gob.cl/recursos/view/624
+10401;Chaitén;Palena;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/404;https://cambioclimatico.mma.gob.cl/recursos/view/625
+10203;Chonchi;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/648;https://cambioclimatico.mma.gob.cl/recursos/view/649
+10103;Cochamó;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/375;https://cambioclimatico.mma.gob.cl/recursos/view/626
+10204;"Curaco de Vélez";Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/380;https://cambioclimatico.mma.gob.cl/recursos/view/627
+10205;Dalcahue;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/405;https://cambioclimatico.mma.gob.cl/recursos/view/628
+10104;Fresia;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/376;https://cambioclimatico.mma.gob.cl/recursos/view/629
+10105;Frutillar;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/234;https://cambioclimatico.mma.gob.cl/recursos/view/630
+10402;Futaleufú;Palena;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/254;https://cambioclimatico.mma.gob.cl/recursos/view/631
+10403;Hualaihué;Palena;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/406;https://cambioclimatico.mma.gob.cl/recursos/view/632
+10107;Llanquihue;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/377;https://cambioclimatico.mma.gob.cl/recursos/view/633
+10106;"Los Muermos";Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/407;https://cambioclimatico.mma.gob.cl/recursos/view/634
+10108;Maullín;Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/378;https://cambioclimatico.mma.gob.cl/recursos/view/635
+10301;Osorno;Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/384;https://cambioclimatico.mma.gob.cl/recursos/view/636
+10404;Palena;Palena;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/372;https://cambioclimatico.mma.gob.cl/recursos/view/637
+10101;"Puerto Montt";Llanquihue;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/408;https://cambioclimatico.mma.gob.cl/recursos/view/638
+10302;"Puerto Octay";Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/409;https://cambioclimatico.mma.gob.cl/recursos/view/639
 10109;"Puerto Varas";Llanquihue;"Los Lagos";"En proceso";;
-10206;Puqueldón;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/381;
-10303;Purranque;Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/385;
+10206;Puqueldón;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/381;https://cambioclimatico.mma.gob.cl/recursos/view/640
+10303;Purranque;Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/385;https://cambioclimatico.mma.gob.cl/recursos/view/641
 10304;Puyehue;Osorno;"Los Lagos";"En proceso";;
-10207;Queilén;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/410;
+10207;Queilén;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/410;https://cambioclimatico.mma.gob.cl/recursos/view/642
 10208;Quellón;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/382;https://cambioclimatico.mma.gob.cl/recursos/view/235
-10209;Quemchi;Chiloé;"Los Lagos";"En proceso";;
-10210;Quinchao;Chiloé;"Los Lagos";"En proceso";;
-10305;"Río Negro";Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/386;
-10306;"San Juan de la Costa";Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/411;
-10307;"San Pablo";Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/412;
+10209;Quemchi;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/621;https://cambioclimatico.mma.gob.cl/recursos/view/622
+10210;Quinchao;Chiloé;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/619;https://cambioclimatico.mma.gob.cl/recursos/view/620
+10305;"Río Negro";Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/386;https://cambioclimatico.mma.gob.cl/recursos/view/643
+10306;"San Juan de la Costa";Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/411;https://cambioclimatico.mma.gob.cl/recursos/view/644
+10307;"San Pablo";Osorno;"Los Lagos";Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/412;https://cambioclimatico.mma.gob.cl/recursos/view/645
 11201;Aysén;Aysén;Aysén;"En proceso";;
 11401;"Chile Chico";"General Carrera";Aysén;"En proceso";;
 11202;Cisnes;Aysén;Aysén;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/389;
 11301;Cochrane;"Capitán Prat";Aysén;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/225;
 11101;Coihaique;Coyhaique;Aysén;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/388;
 11203;Guaitecas;Aysén;Aysén;"En proceso";;
-11102;"Lago Verde";Coyhaique;Aysén;"En proceso";;
-11302;O'Higgins;"Capitán Prat";Aysén;"En proceso";;
+11102;"Lago Verde";Coyhaique;Aysén;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/661;https://cambioclimatico.mma.gob.cl/recursos/view/662
+11302;O'Higgins;"Capitán Prat";Aysén;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/673;
 11402;"Río Ibáñez";"General Carrera";Aysén;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/230;
 11303;Tortel;"Capitán Prat";Aysén;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/231;
 12201;"Cabo de Hornos";"Antártica Chilena";Magallanes;Aprobado;https://cambioclimatico.mma.gob.cl/recursos/view/428;
