@@ -231,7 +231,9 @@ async function actualizarBiblio() {
   for (const r of recs) {
     const titulo = dimCampo(r, "title")[0] || "";
     const comuna = dimCampo(r, "comuna")[0] || titulo.replace(/^Plan Comunal RRD\s*-\s*/i, "");
-    const url = (dimCampo(r, "identifier", "uri")[0] || "").replace(/([^:])\/\/+/g, "$1/");
+    // Algunos registros traen el puerto interno (:8080); el enlace se arma con el handle y la URL pública.
+    const uri = dimCampo(r, "identifier", "uri")[0] || "", hdl = (uri.match(/handle\/(\d+\/\d+)/) || [])[1];
+    const url = hdl ? new URL(`handle/${hdl}`, b.url).href : uri;
     const anio = (dimCampo(r, "date", "issued")[0] || "").slice(0, 4);
     const fila = { comuna, region: dimCampo(r, "coverage", "spatial")[0] || "", provincia: dimCampo(r, "provincia")[0] || "", anio, titulo, url };
     const k = normH(comuna), prev = porComuna.get(k);
