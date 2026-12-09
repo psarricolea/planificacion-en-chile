@@ -23,6 +23,15 @@
     "url": "https://portalipt.minvu.cl/instrumentos",
     "api": "https://portalipt-api.minvu.cl/instrumentos"
   },
+  "bibliogrd": {
+    "archivo": "bibliogrd-rrd.csv",
+    "fecha": "2026-12-09",
+    "nombre": "Planes comunales RRD publicados (BiblioGRD)",
+    "institucion": "SENAPRED, biblioteca BiblioGRD",
+    "url": "https://bibliogrd.senapred.gob.cl/",
+    "oai": "https://bibliogrd.senapred.gob.cl/oai/request",
+    "set": "col_1671_6636"
+  },
   "geometria": {
     "archivo": "comunas.geojson"
   }

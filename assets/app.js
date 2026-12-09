@@ -21,7 +21,7 @@ const LAYERS = {
 };
 
 /* Nombres que difieren entre fuentes. Agrega aquí si una actualización reporta comunas sin enlazar. */
-const ALIAS = {CABODEHORNOSYANTARTICACHILENA:"CABODEHORNOS", COYHAIQUE:"COIHAIQUE", ELOLIVAR:"OLIVAR", LACALERA:"CALERA", MARCHIGUE:"MARCHIHUE", PAIHUANO:"PAIGUANO", SANVICENTETT:"SANVICENTE", SANVICENTEDETAGUATAGUA:"SANVICENTE", AISEN:"AYSEN", PUERTOAYSEN:"AYSEN", LLAILLAY:"LLAYLLAY", TREGUACO:"TREHUACO"};
+const ALIAS = {CABODEHORNOSYANTARTICACHILENA:"CABODEHORNOS", COYHAIQUE:"COIHAIQUE", ELOLIVAR:"OLIVAR", LACALERA:"CALERA", MARCHIGUE:"MARCHIHUE", PAIHUANO:"PAIGUANO", SANVICENTETT:"SANVICENTE", SANVICENTEDETAGUATAGUA:"SANVICENTE", AISEN:"AYSEN", PUERTOAYSEN:"AYSEN", LLAILLAY:"LLAYLLAY", LLAYLLAY:"LLAILLAY", TREGUACO:"TREHUACO"};
 
 const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -69,6 +69,11 @@ function parseSource(name, buf, fallbackDate) {
   }
   const p = Papa.parse(decodeText(buf), {header:true, skipEmptyLines:true, delimiter:"", transformHeader:h => h.replace(/^\ufeff/, "").trim()});
   const f = p.meta.fields || [], fn = f.map(norm);
+  if (fn.includes("URLBIBLIOGRD")) {
+    need(f, [["comuna",/^COMUNA$/],["url_bibliogrd",/^URLBIBLIOGRD$/]], "BiblioGRD");
+    const rows = p.data.map(r => ({comuna:pick(r,/^COMUNA$/), anio:pick(r,/^ANIO$/), titulo:pick(r,/^TITULO$/), url:pick(r,/^URLBIBLIOGRD$/)})).filter(r => r.comuna);
+    return {kind:"biblio", rows, fecha:fallbackDate};
+  }
   if (fn.includes("CUTCOM")) {
     need(f, [["cut_com",/^CUTCOM$/],["comuna",/^COMUNA$/],["estado",/^ESTADO$/]], "PACCC");
     const rows = p.data.map(r => ({cut_com:String(pick(r,/^CUTCOM$/)).trim(), comuna:pick(r,/^COMUNA$/), region:pick(r,/^REGION$/), estado:pick(r,/^ESTADO$/),
@@ -83,7 +88,7 @@ function parseSource(name, buf, fallbackDate) {
                  vigencia:pick(r,/^FECHADEINICIODEVIGENCIA$/), hito:pick(r,/^FECHADEULTIMOHITOCUMPLIDO$/)}));
     return {kind:"prc", rows, fecha:fallbackDate};
   }
-  throw new Error("No reconocí el formato: se esperaba el CSV de PACCC (columna cut_com), el de instrumentos (columna Denominación) o el Excel RRD.");
+  throw new Error("No reconocí el formato: se esperaba el CSV de PACCC (columna cut_com), el de instrumentos (columna Denominación) el Excel RRD o el CSV de BiblioGRD (columna url_bibliogrd).");
 }
 
 /* ---------- De filas fuente a estado por comuna ---------- */
@@ -97,9 +102,10 @@ function process(raw) {
   }
   for (const r of raw.paccc) { const c = C.get(+r.cut_com); if (c && r.comuna) idx.set(norm(r.comuna), c.cod); }
   const find = n => { const k = norm(n); return idx.has(k) ? idx.get(k) : idx.get(ALIAS[k]); };
-  const miss = {paccc:new Set(), rrd:new Set(), prc:new Set()};
+  const miss = {paccc:new Set(), rrd:new Set(), prc:new Set(), biblio:new Set()};
   for (const r of raw.paccc) { const c = C.get(+r.cut_com); if (!c) { miss.paccc.add(r.comuna || r.cut_com); continue; } c.pacccRow = r; }
   for (const r of raw.rrd) { const cod = C.has(+r.cut) ? +r.cut : find(r.comuna); if (cod == null) { miss.rrd.add(r.comuna); continue; } C.get(cod).rrdRow = r; }
+  for (const r of raw.biblio || []) { const cod = find(r.comuna); if (cod == null) { miss.biblio.add(r.comuna); continue; } C.get(cod).biblioRow = r; }
   for (const r of raw.prc) for (const n of String(r.comunas || "").split(",")) {
     const t = n.trim(); if (!t) continue;
     const cod = find(t); if (cod == null) { miss.prc.add(t); continue; }
@@ -196,6 +202,10 @@ function renderLegend() {
   }
   h += "</div>";
   if (state.layer === "all") h += `<p class="hint">Al día: PACCC aprobado, plan RRD con decreto y PRC vigente.</p><label><input type="checkbox" id="strict" ${state.strict ? "checked" : ""}> Exigir que el PRC tenga ${PRC_MAX_AGE} años o menos</label>`;
+  else if (state.layer === "rrd" && RAW.biblio && RAW.biblio.length) {
+    const sinDoc = list.filter(c => c.rrd === "decreto" && !c.biblioRow).length, sinDec = list.filter(c => c.biblioRow && c.rrd !== "decreto").length;
+    h += `<p class="hint">BiblioGRD publica el plan de ${list.filter(c => c.biblioRow).length} comunas. ${sinDoc} con decreto no tienen documento publicado y ${sinDec} con documento publicado no figuran con decreto.</p>`;
+  }
   else if (state.layer === "prc") h += `<p class="hint">La antigüedad se mide desde el último instrumento de origen vigente.</p>`;
   h += `<p class="hint">${state.focus ? "Toca la categoría otra vez para ver todas." : "Toca una categoría para destacarla."}</p>`;
   const el = $("legend"); el.innerHTML = h;
@@ -273,12 +283,16 @@ function renderDetail() {
   const rows = c.prcRows.slice().sort((a, b) => (pdate(b.vigencia) || 0) - (pdate(a.vigencia) || 0));
   const links = [link(p.plan_url, "Ver plan"), link(p.decreto_url, "Ver decreto")].filter(Boolean).join("");
   const val = v => v && v !== "-";
+  const b = c.biblioRow, hayBiblio = !!(RAW.biblio && RAW.biblio.length);
+  const rrdLinks = [r && link(r.enlace, "Ver plan"), b && link(b.url, `Plan en BiblioGRD${b.anio ? " (" + esc(b.anio) + ")" : ""}`)].filter(Boolean).join("");
+  const cruce = !hayBiblio ? "" : c.rrd === "decreto" && !b ? "Con decreto, pero sin documento publicado en BiblioGRD."
+              : b && c.rrd !== "decreto" ? "Hay un plan publicado en BiblioGRD, pero el registro de SENAPRED no indica decreto alcaldicio." : "";
   el.innerHTML = `
   <div class="det-head"><div><h2>${esc(c.name)}</h2><p>Región de ${esc(REG_NAME[c.reg] || "")}, código CUT ${c.cod}</p></div><button class="x" id="closeDet" aria-label="Cerrar ficha">×</button></div>
   <div class="score" aria-label="${s} de 3 instrumentos al día">${[0,1,2].map(i => `<i class="${i < s ? "on" : ""}"></i>`).join("")}<span>${s} de 3 instrumentos al día</span></div>
   <div class="inst"><h3>Plan de Acción Comunal de Cambio Climático</h3>${chip("paccc", c.paccc)}${links ? `<div class="links">${links}</div>` : ""}</div>
-  <div class="inst"><h3>Plan Comunal para la Reducción del Riesgo de Desastres</h3>${chip("rrd", c.rrd)}${r && link(r.enlace, "Ver plan") ? `<div class="links">${link(r.enlace, "Ver plan")}</div>` : ""}
-    ${r ? `<dl>${val(r.anio) ? `<dt>Año</dt><dd>${esc(r.anio)}</dd>` : ""}${val(r.decreto) ? `<dt>Decreto</dt><dd>N° ${esc(r.decreto)}</dd>` : ""}<dt>Revisión técnica</dt><dd>${esc(r.revision || "Sin dato")}</dd>${r.financiamiento ? `<dt>Financiamiento</dt><dd>${esc(r.financiamiento)}</dd>` : ""}</dl>` : ""}</div>
+  <div class="inst"><h3>Plan Comunal para la Reducción del Riesgo de Desastres</h3>${chip("rrd", c.rrd)}${rrdLinks ? `<div class="links">${rrdLinks}</div>` : ""}
+    ${r ? `<dl>${val(r.anio) ? `<dt>Año</dt><dd>${esc(r.anio)}</dd>` : ""}${val(r.decreto) ? `<dt>Decreto</dt><dd>N° ${esc(r.decreto)}</dd>` : ""}<dt>Revisión técnica</dt><dd>${esc(r.revision || "Sin dato")}</dd>${r.financiamiento ? `<dt>Financiamiento</dt><dd>${esc(r.financiamiento)}</dd>` : ""}</dl>` : ""}${cruce ? `<p class="hint">${cruce}</p>` : ""}</div>
   <div class="inst"><h3>Plan Regulador Comunal</h3>${chip("prc", c.prc)}
     ${c.prcLatest ? `<dl><dt>Último vigente</dt><dd>${fdate(c.prcLatest)} (${Math.floor(c.prcAge)} años)</dd></dl>` : ""}
     ${rows.length ? `<ul class="plist">${rows.map(x => `<li><span>${esc(x.nombre)}</span><span class="st ${norm(x.estado) === "VIGENTE" ? "v" : ""}">${esc(x.estado)}${x.vigencia ? ", " + esc(String(x.vigencia).slice(-4)) : ""}</span></li>`).join("")}</ul>`
@@ -310,7 +324,7 @@ q.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
 
 /* ---------- Fuentes ---------- */
 function renderSources() {
-  $("sources").innerHTML = ["paccc", "rrd", "prc"].map(k => {
+  $("sources").innerHTML = ["paccc", "rrd", "prc", "bibliogrd"].filter(k => RAW.meta[k]).map(k => {
     const m = RAW.meta[k];
     const inst = m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.institucion)}</a>` : esc(m.institucion || "");
     return `<li><b>${esc(m.nombre)}</b><br>${inst}. Datos al ${fdate(iso(m.fecha))}, archivo ${esc(m.archivo)}${m.local ? " (vista de prueba, no publicado)" : ""}.</li>`;
@@ -327,13 +341,13 @@ function renderAll() { restyle(); renderLegend(); renderRegions(); renderTrend()
 
 /* ---------- Exportar CSV ---------- */
 $("csv").addEventListener("click", () => {
-  const head = ["cut_com","comuna","region","paccc","rrd","rrd_anio","rrd_decreto","rrd_revision","rrd_financiamiento","prc","prc_ultimo_vigente","prc_antiguedad_anios","prc_vigentes","prc_en_desarrollo","instrumentos_al_dia"];
+  const head = ["cut_com","comuna","region","paccc","rrd","rrd_anio","rrd_decreto","rrd_revision","rrd_financiamiento","rrd_bibliogrd_url","prc","prc_ultimo_vigente","prc_antiguedad_anios","prc_vigentes","prc_en_desarrollo","instrumentos_al_dia"];
   const qv = v => { v = String(v == null ? "" : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   const ord = c => REGIONS.findIndex(r => r[0] === c.reg);
   const lines = [head.join(";")];
   for (const c of [...D.C.values()].sort((a, b) => ord(a) - ord(b) || a.cod - b.cod)) {
     const r = c.rrdRow || {};
-    lines.push([c.cod, c.name, REG_NAME[c.reg], catInfo("paccc", c.paccc).l, catInfo("rrd", c.rrd).l, r.anio, r.decreto, r.revision, r.financiamiento,
+    lines.push([c.cod, c.name, REG_NAME[c.reg], catInfo("paccc", c.paccc).l, catInfo("rrd", c.rrd).l, r.anio, r.decreto, r.revision, r.financiamiento, (c.biblioRow || {}).url,
       catInfo("prc", c.prc).l, c.prcLatest ? toIso(c.prcLatest) : "", c.prcAge != null ? c.prcAge.toFixed(1) : "", c.prcVig, c.prcDev, score(c)].map(qv).join(";"));
   }
   const a = document.createElement("a");
@@ -344,7 +358,7 @@ $("csv").addEventListener("click", () => {
 
 /* ---------- Probar archivos nuevos (solo local) ---------- */
 const dlg = $("upd"), resEl = $("res"), btnLocal = $("applyLocal");
-const LABEL = {paccc:"PACCC", rrd:"Planes comunales RRD", prc:"Planes reguladores"};
+const LABEL = {paccc:"PACCC", rrd:"Planes comunales RRD", prc:"Planes reguladores", biblio:"Planes RRD en BiblioGRD"};
 let pending = null;
 async function handleFiles(files) {
   resEl.innerHTML = `<li>Leyendo ${files.length} archivo(s)…</li>`; btnLocal.disabled = true;
@@ -353,7 +367,8 @@ async function handleFiles(files) {
     try {
       const r = parseSource(file.name, await file.arrayBuffer(), new Date(file.lastModified));
       next[r.kind] = r.rows;
-      next.meta[r.kind] = Object.assign({}, next.meta[r.kind], {fecha:toIso(r.fecha), archivo:file.name, local:true});
+      const mk = r.kind === "biblio" ? "bibliogrd" : r.kind;
+      next.meta[mk] = Object.assign({}, next.meta[mk], {fecha:toIso(r.fecha), archivo:file.name, local:true});
       out.push({ok:true, file:file.name, kind:r.kind, n:r.rows.length}); ok++;
     } catch (e) { out.push({ok:false, file:file.name, msg:e.message || String(e)}); }
   }
@@ -391,6 +406,14 @@ async function init() {
     RAW[k] = r.rows;
     RAW.meta[k] = Object.assign({}, cfg[k], {fecha:cfg[k].fecha || toIso(r.fecha)});
   });
+  RAW.biblio = [];
+  if (cfg.bibliogrd && cfg.bibliogrd.archivo) {
+    try {
+      const b = await fetchBuf("data/" + cfg.bibliogrd.archivo);
+      RAW.biblio = parseSource(cfg.bibliogrd.archivo, b.buf, b.date).rows;
+      RAW.meta.bibliogrd = Object.assign({}, cfg.bibliogrd, {fecha:cfg.bibliogrd.fecha || toIso(b.date)});
+    } catch (e) { console.warn("BiblioGRD no disponible:", e.message); }
+  }
   try {
     const t = await (await fetch("data/seguimiento.csv", {cache:"no-cache"})).text();
     SEG = Papa.parse(t.replace(/^\ufeff/, ""), {header:true, skipEmptyLines:true, delimiter:";"}).data;

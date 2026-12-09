@@ -6,7 +6,10 @@
 // 2. RRD: lee el Power BI público de SENAPRED (data/fuentes.json → rrd.powerbi) y, si cambió,
 //    guarda RRD_DD_MM_AAAA.xlsx con el mismo formato del Excel oficial.
 // 3. PRC: descarga el CSV de instrumentos de origen desde la API del Portal IPT (prc.api).
-// 4. Calcula los indicadores con la misma lógica de assets/app.js y agrega una fila por región
+// Si una fuente no responde se mantiene su archivo anterior y queda como advertencia (la ejecución no falla).
+// 4. BiblioGRD: cosecha por OAI-PMH los planes comunales RRD publicados en bibliogrd.senapred.gob.cl
+//    (enlace al documento y cruce con el estado del Power BI; no cambia el indicador RRD).
+// 5. Calcula los indicadores con la misma lógica de assets/app.js y agrega una fila por región
 //    a data/seguimiento.csv cada vez que cambia algún dato.
 import fs from "node:fs";
 import path from "node:path";
@@ -32,7 +35,8 @@ const log = (...a) => console.log("•", ...a);
 let cambios = [];
 
 async function get(url) {
-  const r = await fetch(url, { headers: { "User-Agent": "planificacion-en-chile (GitHub Actions)" } });
+  // Tope de 2 minutos por pedido: si un servidor queda colgado, la fuente pasa a advertencia y se sigue con las demás.
+  const r = await fetch(url, { headers: { "User-Agent": "planificacion-en-chile (GitHub Actions)" }, signal: AbortSignal.timeout(120000) });
   if (!r.ok) throw new Error(`${url} respondió ${r.status}`);
   return Buffer.from(await r.arrayBuffer());
 }
@@ -195,7 +199,56 @@ async function actualizarPrc() {
   log(`PRC: actualizado (${mejor.n} instrumentos de origen)`);
 }
 
-/* ---------- 4. Indicadores con la lógica del visor ---------- */
+/* ---------- 4. Planes comunales RRD publicados en BiblioGRD (SENAPRED) ---------- */
+// Repositorio DSpace con OAI-PMH. Se cosecha la colección de planes RRD (biblio.set) y, si trae pocos,
+// el repositorio completo. Se quedan los registros con dc.type.plan = "Plan Comunal RRD".
+const xmlDec = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").trim();
+function dimCampo(rec, el, q) {
+  const re = new RegExp(`<dim:field mdschema="dc" element="${el}"${q ? ` qualifier="${q}"` : "(?! qualifier)"}[^>]*>([^<]*)<`, "g");
+  return [...rec.matchAll(re)].map(m => xmlDec(m[1]));
+}
+async function cosechar(base, set) {
+  let url = `${base}?verb=ListRecords&metadataPrefix=dim${set ? `&set=${encodeURIComponent(set)}` : ""}`;
+  const recs = [];
+  for (let k = 0; url && k < 200; k++) {
+    const t = (await get(url)).toString("utf8");
+    if (/<error code="noRecordsMatch"/.test(t)) break;
+    if (/<error /.test(t)) throw new Error(`OAI-PMH respondió con error: ${(t.match(/<error[^>]*>([^<]*)/) || [])[1] || "?"}`);
+    recs.push(...t.split("<record>").slice(1));
+    const tok = (t.match(/<resumptionToken[^>]*>([^<]+)</) || [])[1];
+    url = tok ? `${base}?verb=ListRecords&resumptionToken=${encodeURIComponent(tok)}` : null;
+  }
+  return recs.filter(r => !/status="deleted"/.test(r) && dimCampo(r, "type", "plan").some(v => normH(v) === "PLANCOMUNALRRD"));
+}
+async function actualizarBiblio() {
+  const b = cfg.bibliogrd;
+  if (!b || !b.oai) { log("BiblioGRD: sin URL OAI, se omite"); return; }
+  let recs = await cosechar(b.oai, b.set);
+  if (recs.length < 100) { log(`BiblioGRD: la colección ${b.set} trajo ${recs.length} planes; cosecho todo el repositorio`); recs = await cosechar(b.oai, ""); }
+  if (recs.length < 100) throw new Error(`solo ${recs.length} planes comunales RRD; no actualizo`);
+  const q = v => (/[;"\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? ""));
+  const porComuna = new Map();
+  for (const r of recs) {
+    const titulo = dimCampo(r, "title")[0] || "";
+    const comuna = dimCampo(r, "comuna")[0] || titulo.replace(/^Plan Comunal RRD\s*-\s*/i, "");
+    const url = (dimCampo(r, "identifier", "uri")[0] || "").replace(/([^:])\/\/+/g, "$1/");
+    const anio = (dimCampo(r, "date", "issued")[0] || "").slice(0, 4);
+    const fila = { comuna, region: dimCampo(r, "coverage", "spatial")[0] || "", provincia: dimCampo(r, "provincia")[0] || "", anio, titulo, url };
+    const k = normH(comuna), prev = porComuna.get(k);
+    if (!prev || (fila.anio || "0") > (prev.anio || "0")) porComuna.set(k, fila);   // si hay dos, el más reciente
+  }
+  const filas = [...porComuna.values()].sort((a, b) => a.comuna.localeCompare(b.comuna, "es"));
+  const head = "comuna;region;provincia;anio;titulo;url_bibliogrd";
+  const csv = [head, ...filas.map(f => [f.comuna, f.region, f.provincia, f.anio, f.titulo, f.url].map(q).join(";"))].join("\n") + "\n";
+  const destino = path.join(DATA, b.archivo);
+  if (fs.existsSync(destino) && fs.readFileSync(destino, "utf8").replace(/^﻿/, "") === csv) { log(`BiblioGRD: sin cambios (${filas.length} comunas)`); return; }
+  fs.writeFileSync(destino, "﻿" + csv);
+  b.fecha = hoy;
+  cambios.push("BiblioGRD");
+  log(`BiblioGRD: actualizado (${filas.length} comunas con plan RRD publicado)`);
+}
+
+/* ---------- 5. Indicadores con la lógica del visor ---------- */
 function indicadores() {
   const src = fs.readFileSync(path.join(ROOT, "assets", "app.js"), "utf8");
   const body = src.slice(src.indexOf("const COL"), src.indexOf("const state ="));
@@ -210,6 +263,11 @@ function indicadores() {
     fechas[k] = cfg[k].fecha || (r.fecha ? r.fecha.toISOString().slice(0, 10) : "");
     if (k === "rrd" && !cfg.rrd.fecha && fechas.rrd) cfg.rrd.fecha = fechas.rrd;
   }
+  raw.biblio = [];
+  if (cfg.bibliogrd && fs.existsSync(path.join(DATA, cfg.bibliogrd.archivo))) {
+    const b = fs.readFileSync(path.join(DATA, cfg.bibliogrd.archivo));
+    raw.biblio = A.parseSource(cfg.bibliogrd.archivo, b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), null).rows;
+  }
   const { C, miss } = A.process(raw);
   for (const k in miss) if (miss[k].size) console.warn(`⚠ ${k}: comunas sin enlazar: ${[...miss[k]].join(", ")} (agregar a ALIAS en assets/app.js)`);
   const filas = [];
@@ -222,6 +280,10 @@ function indicadores() {
     ninguno: cs.filter(c => c.paccc !== "aprobado" && c.rrd !== "decreto" && c.prc !== "actual").length
   });
   const todas = [...C.values()];
+  if (raw.biblio.length) {
+    const sinDoc = todas.filter(c => c.rrd === "decreto" && !c.biblioRow).length, sinDec = todas.filter(c => c.biblioRow && c.rrd !== "decreto").length;
+    log(`Cruce RRD: ${todas.filter(c => c.biblioRow).length} comunas con plan en BiblioGRD; ${sinDoc} con decreto sin documento publicado; ${sinDec} con documento publicado sin decreto en el Power BI`);
+  }
   agrega("Chile", todas);
   for (const [r, n] of A.REGIONS) agrega(n, todas.filter(c => c.reg === r));
   return { filas, fechas };
@@ -239,11 +301,17 @@ function registrar({ filas, fechas }) {
   log(`Seguimiento: Chile ${nuevoChile.paccc_aprobado} PACCC, ${nuevoChile.rrd_decreto} RRD, ${nuevoChile.prc_al_dia} PRC, ${nuevoChile.tres_al_dia} con los tres`);
 }
 
-const errores = [];
-if (!process.env.SIN_DESCARGAS) for (const [nombre, fn] of [["PACCC", actualizarPaccc], ["RRD", actualizarRrd], ["PRC", actualizarPrc]]) {
-  try { await fn(); } catch (e) { errores.push(`${nombre}: ${e.message}`); console.error("✗", nombre, e.message); }
+const avisos = [];
+if (!process.env.SIN_DESCARGAS) for (const [nombre, fn] of [["PACCC", actualizarPaccc], ["RRD", actualizarRrd], ["PRC", actualizarPrc], ["BiblioGRD", actualizarBiblio]]) {
+  // Una fuente caída no detiene la actualización: se mantiene su archivo anterior y queda una advertencia.
+  try { await fn(); } catch (e) { avisos.push(`${nombre}: ${e.message}`); console.log(`::warning title=${nombre} sin actualizar::${String(e.message).replace(/\r?\n/g, " ")} (se mantiene el archivo anterior)`); }
 }
 registrar(indicadores());
 fs.writeFileSync(FUENTES, JSON.stringify(cfg, null, 2) + "\n");
 fs.writeFileSync(path.join(ROOT, ".resumen-actualizacion"), cambios.length ? `Datos al ${hoy}: ${cambios.join(", ")}` : "");
-if (errores.length) { console.error(errores.join("\n")); process.exitCode = 1; }
+if (avisos.length) log(`Fuentes sin actualizar esta vez (se mantienen los archivos anteriores): ${avisos.map(a => a.split(":")[0]).join(", ")}`);
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const md = [`### Actualización ${hoy}`, cambios.length ? `Actualizado: ${cambios.join(", ")}` : "Sin datos nuevos.", ...avisos.map(a => `- ⚠️ ${a}`)].join("\n");
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
+}
+if (process.env.FALLAR_SI_FUENTE_CAIDA && avisos.length) process.exitCode = 1;
